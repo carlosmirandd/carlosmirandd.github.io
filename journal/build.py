@@ -59,6 +59,7 @@ SITE = "https://carlosmirandd.github.io"
 AUTHOR = "miranda"
 SUBTITLE = "textos e anotações."
 MARK = "<!-- gerado por journal/build.py -->"
+ASSET_V = "2"  # trocar junto com o ?v= da home quando assets/home.css ou home.js mudarem
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 esc = html.escape
@@ -263,12 +264,13 @@ THEME_BTN = (
     '<svg class="i-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
     '<svg class="i-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>'
 )
-THEME_JS = (
-    '<script>(function(){var r=document.documentElement,b=document.getElementById("theme");'
-    'function cur(){return r.dataset.theme||"dark"}'
-    'b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.dataset.theme=n;'
-    'try{localStorage.setItem("theme",n)}catch(e){}});})();</script>'
-)
+
+
+def site_block(name):
+    """Pega o topo (ilha, links, tema) e o rodapé da home, para o journal ter a mesma moldura."""
+    h = HOME.read_text(encoding="utf-8") if HOME.exists() else ""
+    m = re.search(rf"<!-- site:{name} -->\n(.*?)\n<!-- /site:{name} -->", h, flags=re.S)
+    return m.group(1) if m else ""
 
 
 def page(title, description, body, path, wide=False, og_type="website", image=None, head_extra="", foot_extra=""):
@@ -292,20 +294,19 @@ def page(title, description, body, path, wide=False, og_type="website", image=No
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%23ffd23f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Syne:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <script>try{{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s}}catch(e){{}}</script>
-<link rel="stylesheet" href="/journal/journal.css">
+<link rel="stylesheet" href="/assets/home.css?v={ASSET_V}">
+<link rel="stylesheet" href="/journal/journal.css?v={ASSET_V}">
+<noscript><style>.rise,.reveal{{opacity:1!important;filter:none!important;transform:none!important}}</style></noscript>
 {head_extra}</head>
-<body>
+<body class="jr">
+{site_block("top")}
 <div class="wrap{' wide' if wide else ''}">
-  <header>
-    <a class="home" href="/">~/{AUTHOR}</a>
-    <nav><a href="/#projetos">projetos</a><a href="/journal/" aria-current="page">journal</a><a href="/journal/index.xml">rss</a>{THEME_BTN}</nav>
-  </header>
 {body}
-  <footer>© {dt.date.today().year} {AUTHOR} · <a href="/journal/index.xml">rss</a></footer>
 </div>
-{THEME_JS}
+{site_block("foot")}
+<script src="/assets/home.js?v={ASSET_V}"></script>
 {foot_extra}</body>
 </html>
 """
@@ -313,6 +314,8 @@ def page(title, description, body, path, wide=False, og_type="website", image=No
 
 POST_JS = """<script>
 (function(){
+  var bar=document.querySelector(".progress i"),art=document.querySelector("article");
+  if(bar&&art){var f=function(){var r=art.getBoundingClientRect(),t=r.height-innerHeight;bar.style.transform="scaleX("+Math.min(1,Math.max(0,-r.top/(t>0?t:1)))+")"};addEventListener("scroll",f,{passive:true});f()}
   document.querySelectorAll(".prose pre").forEach(function(pre){
     var w=pre.closest(".highlight");
     if(!w){w=document.createElement("div");w.className="highlight";pre.parentNode.insertBefore(w,pre);w.appendChild(pre)}
@@ -360,21 +363,26 @@ MATH_JS = """<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.
 
 def list_page(posts):
     if posts:
-        rows = "\n".join(
-            f'      <li><a href="/journal/{esc(p["slug"])}/"><time datetime="{p["date"].isoformat()}">{pt_date(p["date"])}</time>'
-            f'<span class="t"><b>{esc(p["title"])}</b>'
-            + (f'<span class="d">{esc(p["description"])}</span>' if p["description"] else "")
-            + f'</span><span class="r">{p["minutes"]} min</span></a></li>'
-            for p in posts
-        )
-        lst = f'    <ul class="posts">\n{rows}\n    </ul>'
+        cards = []
+        for i, p in enumerate(posts):
+            img = (p.get("og_image") or "").replace(SITE, "")
+            pic = (f'<span class="pim"><img src="{esc(img)}" alt="" width="1200" height="630" loading="lazy"></span>' if img
+                   else '<span class="pim ph"></span>')
+            desc = f'<span class="d">{esc(p["description"])}</span>' if p["description"] else ""
+            cards.append(
+                f'      <a class="post reveal" href="/journal/{esc(p["slug"])}/" style="--i:{i}">{pic}'
+                f'<span class="pb"><span class="pm"><time datetime="{p["date"].isoformat()}">{pt_date(p["date"])}</time> · {p["minutes"]} min</span>'
+                f'<b>{esc(p["title"])}</b>{desc}<span class="go">ler →</span></span></a>'
+            )
+        lst = '    <div class="posts">\n' + "\n".join(cards) + "\n    </div>"
     else:
         lst = '    <p class="m">nada publicado ainda.</p>'
     body = f"""  <main class="col">
-    <h1 class="jt">Journal</h1>
-    <div class="rule"><i></i><b></b><i></i></div>
-    <p class="sub">{esc(SUBTITLE)}</p>
-    <h2>publicações</h2>
+    <header class="jhead">
+      <h1 class="hl rise" style="--i:0"><span class="w">journal</span></h1>
+      <p class="sub rise" style="--i:1">{esc(SUBTITLE)}</p>
+      <a class="btn sec sm rise" style="--i:2" href="/journal/index.xml">assinar o rss</a>
+    </header>
 {lst}
   </main>"""
     return page(f"journal · {AUTHOR}", SUBTITLE, body, "/journal/")
@@ -396,8 +404,10 @@ def post_page(p, prev, nxt):
         b = f'<a class="n" href="/journal/{esc(nxt["slug"])}/"><span>mais novo →</span>{esc(nxt["title"])}</a>' if nxt else "<span></span>"
         nav = f'\n      <nav class="pn">{a}{b}</nav>'
     sub = f'\n      <p class="sub">{esc(p["description"])}</p>' if p["description"] else ""
-    body = f"""  <div class="post-grid">
+    body = f"""  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="post-grid">
     <article>
+      <a class="back" href="/journal/">← journal</a>
       <p class="meta">{meta}</p>
       <h1 class="pt">{esc(p["title"])}</h1>{sub}
       <hr>

@@ -5,7 +5,7 @@
 
   /* tema claro e escuro (a escolha fica no localStorage, igual ao journal) */
   var themeBtn = document.getElementById("theme");
-  themeBtn.addEventListener("click", function () {
+  if (themeBtn) themeBtn.addEventListener("click", function () {
     var next = (root.dataset.theme || "dark") === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
@@ -137,21 +137,24 @@
 
   /* ilha do topo: abre no hover e uma vez depois da entrada */
   var island = document.getElementById("island");
-  var isl = island.querySelector(".isl");
   var autoT = 0;
-  function openIsland(on) { island.classList.toggle("open", on); }
-  island.addEventListener("mouseenter", function () { clearTimeout(autoT); openIsland(true); });
-  island.addEventListener("mouseleave", function () { openIsland(false); });
-  island.addEventListener("focusin", function () { openIsland(true); });
-  island.addEventListener("focusout", function (e) { if (!island.contains(e.relatedTarget)) openIsland(false); });
-  isl.addEventListener("click", function (e) {
-    if (!finePointer && !e.target.closest("a")) openIsland(!island.classList.contains("open"));
-  });
-  document.addEventListener("click", function (e) { if (!island.contains(e.target)) openIsland(false); });
+  function openIsland(on) { if (island) island.classList.toggle("open", on); }
+  if (island) {
+    var isl = island.querySelector(".isl");
+    island.addEventListener("mouseenter", function () { clearTimeout(autoT); openIsland(true); });
+    island.addEventListener("mouseleave", function () { openIsland(false); });
+    island.addEventListener("focusin", function () { openIsland(true); });
+    island.addEventListener("focusout", function (e) { if (!island.contains(e.relatedTarget)) openIsland(false); });
+    isl.addEventListener("click", function (e) {
+      if (!finePointer && !e.target.closest("a")) openIsland(!island.classList.contains("open"));
+    });
+    document.addEventListener("click", function (e) { if (!island.contains(e.target)) openIsland(false); });
+  }
 
   /* hora de Niterói na pílula fechada */
   var tick = document.getElementById("tick");
   function clock() {
+    if (!tick) return;
     try {
       tick.textContent = "niterói " + new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }).format(new Date());
     } catch (e) { tick.textContent = "niterói"; }
@@ -167,43 +170,60 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else reveals.forEach(function (el) { el.classList.add("in"); });
 
-  /* celular do projeto sai do card e gira até a margem livre */
-  var popMq = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  function popOpen(card) {
-    var phone = card.querySelector(".phone"), thumb = card.querySelector(".thumb");
-    if (!phone || !popMq.matches) return;
-    var vw = root.clientWidth, vh = innerHeight, r = card.getBoundingClientRect();
-    var left = r.left + r.width / 2 < vw / 2, margin = left ? r.left : vw - r.right;
-    var w = phone.offsetWidth, h = phone.offsetHeight, tw = Math.min(200, margin - 72);
-    if (tw < 130) return;
-    var s = tw / w;
-    if (s * h > vh - 24) s = (vh - 24) / h;
-    var cx = thumb.offsetLeft + phone.offsetLeft + w / 2, cy = thumb.offsetTop + phone.offsetTop + h / 2;
-    var tx = (left ? -margin / 2 : card.offsetWidth + margin / 2) - cx;
-    var half = s * h / 2, mid = Math.min(Math.max(r.top + card.offsetHeight / 2, 12 + half), vh - 12 - half);
-    phone.style.setProperty("--tx", tx + "px");
-    phone.style.setProperty("--ty", (mid - r.top - cy) + "px");
-    phone.style.setProperty("--s", s);
-    phone.style.setProperty("--tilt", (left ? -5 : 5) + "deg");
-    card.classList.add("out");
+  /* janelas e cartões inclinam na direção do cursor */
+  if (finePointer && !reduce) {
+    document.querySelectorAll(".win, .pc").forEach(function (el) {
+      var tgt = el.classList.contains("pc") ? el.querySelector(".pcb") : el;
+      var max = el.classList.contains("pc") ? 10 : 6;
+      el.addEventListener("pointermove", function (e) {
+        var r = tgt.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        tgt.style.setProperty("--rx", ((x - .5) * max).toFixed(2) + "deg");
+        tgt.style.setProperty("--ry", ((.5 - y) * max).toFixed(2) + "deg");
+        tgt.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        tgt.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      });
+      el.addEventListener("pointerleave", function () {
+        tgt.style.setProperty("--rx", "0deg");
+        tgt.style.setProperty("--ry", "0deg");
+      });
+    });
   }
-  document.querySelectorAll(".card").forEach(function (c) {
-    c.addEventListener("mouseenter", function () { popOpen(c); });
-    c.addEventListener("mouseleave", function () { c.classList.remove("out"); });
-    c.addEventListener("focusin", function () { popOpen(c); });
-    c.addEventListener("focusout", function () { c.classList.remove("out"); });
-  });
+
+  /* página de projetos: os botões em volta trocam a tela do celular */
+  var shot = document.getElementById("shot");
+  if (shot) {
+    var swaps = document.querySelectorAll(".swap"), swapT = 0;
+    function show(btn) {
+      if (btn.classList.contains("on")) return;
+      swaps.forEach(function (b) { b.classList.toggle("on", b === btn); });
+      shot.classList.add("swapping");
+      clearTimeout(swapT);
+      swapT = setTimeout(function () {
+        shot.src = "/img/" + btn.dataset.shot + "-mobile.webp";
+        shot.alt = btn.dataset.name + " no celular";
+        shot.onload = function () { shot.classList.remove("swapping"); };
+      }, 220);
+    }
+    swaps.forEach(function (b) {
+      b.addEventListener("mouseenter", function () { if (finePointer) show(b); });
+      b.addEventListener("click", function () {
+        if (b.classList.contains("on")) { var t = document.getElementById(b.dataset.shot); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+        else show(b);
+      });
+    });
+  }
 
   /* entrada: uma onda de cor passa pelas letras e as colunas descem */
   function ready() {
     root.classList.add("ready");
-    if (finePointer && !reduce) autoT = setTimeout(function () {
+    if (island && intro && finePointer && !reduce) autoT = setTimeout(function () {
       openIsland(true);
-      autoT = setTimeout(function () { if (!island.matches(":hover")) openIsland(false); }, 3800);
+      autoT = setTimeout(function () { if (island && !island.matches(":hover")) openIsland(false); }, 3800);
     }, 1400);
   }
   var intro = document.getElementById("intro");
-  if (!root.classList.contains("intro")) { requestAnimationFrame(ready); return; }
+  if (!intro || !root.classList.contains("intro")) { requestAnimationFrame(ready); return; }
   try { sessionStorage.setItem("intro", "1"); } catch (e) {}
   var letters = intro.querySelectorAll(".word span:not(.hand)");
   var wave = 0, waveT = setInterval(function () {
