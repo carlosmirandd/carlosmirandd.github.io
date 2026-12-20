@@ -59,7 +59,7 @@ SITE = "https://carlosmirandd.github.io"
 AUTHOR = "miranda"
 SUBTITLE = "textos e anotações."
 MARK = "<!-- gerado por journal/build.py -->"
-ASSET_V = "2"  # trocar junto com o ?v= da home quando assets/home.css ou home.js mudarem
+ASSET_V = "3"  # trocar junto com o ?v= da home quando assets/home.css ou home.js mudarem
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 esc = html.escape
@@ -288,14 +288,14 @@ def page(title, description, body, path, wide=False, og_type="website", image=No
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image or SITE + '/img/carlos.webp'}">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="{AUTHOR}" href="/journal/index.xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%23ffd23f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<script>try{{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s}}catch(e){{}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script>var s=null;try{{s=localStorage.getItem("theme")}}catch(e){{}}document.documentElement.dataset.theme=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";</script>
 <link rel="stylesheet" href="/assets/home.css?v={ASSET_V}">
 <link rel="stylesheet" href="/journal/journal.css?v={ASSET_V}">
 <noscript><style>.rise,.reveal{{opacity:1!important;filter:none!important;transform:none!important}}</style></noscript>

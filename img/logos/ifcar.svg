@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="120" fill="#2f9e41"/>
+  <!-- trajeto da carona: sai do ponto branco e chega no ponto vermelho do IF -->
+  <path d="M150 380c0-70 60-96 116-108s108-40 108-120" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+  <circle cx="150" cy="380" r="46" fill="#fff"/>
+  <circle cx="150" cy="380" r="18" fill="#2f9e41"/>
+  <circle cx="374" cy="140" r="58" fill="#cd191e"/>
+  <circle cx="374" cy="140" r="22" fill="#fff"/>
+</svg>
