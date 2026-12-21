@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:#000}
+body{font-family:Inter,"Inter Display",-apple-system,system-ui,sans-serif;color:#f5f5f7;position:relative;-webkit-font-smoothing:antialiased}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 75% at 82% 70%,color-mix(in srgb,var(--tint) 36%,transparent),transparent 70%),radial-gradient(45% 55% at 12% -5%,rgba(255,210,63,.20),transparent 70%)}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;mask:linear-gradient(90deg,#000,transparent 60%)}
+.top{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:14px}
+.top img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.top b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.top span{display:block;margin-top:2px;font:500 15px "JetBrains Mono","DejaVu Sans Mono",monospace;color:#86868b}
+.txt{position:absolute;left:64px;top:150px;width:var(--tw,560px);bottom:120px;display:flex;flex-direction:column;justify-content:center}
+.eye{font:500 16px "JetBrains Mono","DejaVu Sans Mono",monospace;color:#ffd23f;letter-spacing:.02em;margin-bottom:16px}
+h1{font-size:var(--fs,78px);line-height:1.02;font-weight:700;letter-spacing:-.045em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ffd23f,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{margin-top:20px;font-size:25px;line-height:1.35;color:#a1a1a6;letter-spacing:-.01em}
+.dock{position:absolute;left:64px;bottom:52px;display:flex;gap:12px;padding:10px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.dock img{width:48px;height:48px;border-radius:11px;display:block}
+.url{position:absolute;right:64px;top:66px;font:500 16px "JetBrains Mono","DejaVu Sans Mono",monospace;color:#6e6e73}
+.art{position:absolute}
+.art img{display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+/* composições */
+.big{position:absolute;right:56px;top:120px;font-size:330px;line-height:1;font-weight:700;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16)}
+.home .art{right:20px;top:150px;width:600px}
+.home .art .mac{width:540px}
+.home .art .ph{position:absolute;right:0;bottom:-40px;width:150px}
+.proj .art{right:24px;top:150px;width:600px}
+.proj .art .mac{width:540px}
+.proj .art .ph{position:absolute;right:0;bottom:-46px;width:180px}
+.jr .art{right:56px;top:110px;width:500px;height:400px}
+.jr .art .c{position:absolute;width:420px;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+.jr .art .c img{width:100%;filter:none}
+.jr .art .c1{right:0;top:0;transform:rotate(4deg);z-index:2}
+.jr .art .c2{left:0;bottom:0;transform:rotate(-5deg)}
+.post .art{right:56px;top:150px;width:520px;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12)}
+.post .art img{width:100%;filter:none}
+.post .txt{--tw:500px}
+</style></head>
+<body>
+<div class="glow"></div><div class="grain"></div>
+<div class="top"><img src="/img/carlos.webp" alt=""><div><b>Carlos Miranda</b><span>desenvolvedor · niterói</span></div></div>
+<div class="txt"><div class="eye" id="eye"></div><h1 id="h"></h1><p class="sub" id="sub"></p></div>
+<div class="art" id="art"></div><div class="big" id="big"></div>
+<div class="dock" id="dock"></div>
+<div class="url" id="url"></div>
+<script>
+var q=new URLSearchParams(location.search),k=q.get("kind");
+document.body.className=k;
+document.body.style.setProperty("--tint",q.get("tint")||"#7c3aed");
+document.getElementById("eye").textContent=q.get("eye")||"";
+document.getElementById("h").innerHTML=q.get("title");
+document.getElementById("sub").textContent=q.get("sub")||"";
+document.getElementById("url").textContent=q.get("url")||"carlosmirandd.github.io";
+var art=document.getElementById("art");
+if(k==="home")art.innerHTML='<img class="mac" src="/img/dev/easybeach-mac.webp"><img class="ph" src="/img/dev/easybeach-phone.webp">';
+if(k==="proj")art.innerHTML='<img class="mac" src="/img/dev/inovaligas-mac.webp"><img class="ph" src="/img/dev/alertabr-phone.webp">';
+if(k==="jr")art.innerHTML=q.getAll("cover").slice(0,2).map(function(c,i){return '<div class="c c'+(i+1)+'"><img src="'+c+'"></div>'}).join("");
+if(k==="post")art.innerHTML='<img src="'+q.get("cover")+'">';
+if(k==="home"||k==="proj")document.getElementById("dock").innerHTML=["easybeach.webp","acervif.webp","inovaligas.webp","alertabr.webp","ifcar.svg"].map(function(l){return '<img src="/img/logos/'+l+'">'}).join("");
+else document.getElementById("dock").remove();
+if(k==="jr404")document.getElementById("big").textContent="404";
+// título encolhe até caber
+var h=document.getElementById("h"),box=document.querySelector(".txt"),fs=parseFloat(getComputedStyle(h).fontSize);
+while(box.scrollHeight>box.clientHeight+1&&fs>34){fs-=2;h.style.fontSize=fs+"px"}
+document.body.dataset.ready="1";
+</script>
+</body></html>

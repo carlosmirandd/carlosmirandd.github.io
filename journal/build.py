@@ -274,6 +274,13 @@ def site_block(name):
 
 
 def page(title, description, body, path, wide=False, og_type="website", image=None, head_extra="", foot_extra=""):
+    # prévia de link: img/og/<nome>.jpg feita por tools/og/gerar.js; sem ela, a capa ou a foto
+    og_name = "journal-" + path.strip("/").split("/")[-1] if path.count("/") > 2 else path.strip("/") or "home"
+    if (J.parent / "img" / "og" / f"{og_name}.jpg").exists():
+        share = f"{SITE}/img/og/{og_name}.jpg"
+        share_size = '\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+    else:
+        share, share_size = image or SITE + "/img/carlos.webp", ""
     url = f"{SITE}{path}"
     return f"""<!doctype html>
 {MARK}
@@ -287,7 +294,10 @@ def page(title, description, body, path, wide=False, og_type="website", image=No
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{image or SITE + '/img/carlos.webp'}">
+<meta property="og:image" content="{share}">
+<meta property="og:image:alt" content="{esc(title)}">{share_size}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{share}">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="{AUTHOR}" href="/journal/index.xml">
