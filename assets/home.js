@@ -175,3 +175,29 @@
     addEventListener("resize", move); move();
   }
 })();
+
+// cursor de emoji: nas áreas da página o próprio cursor vira um emoji.
+// No Mac e no iPhone/iPad o emoji é desenhado pelo sistema (o da Apple de verdade, sem imagem da Apple no site);
+// nos outros sistemas entram os emojis 3D da Microsoft (Fluent Emoji, licença MIT, em /img/emoji/).
+(function(){
+  if(!matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+  var MAPA=[
+    [".hero h1, .hero .hl","👋","aceno"],
+    [".dock",'👆',"dedo"],
+    [".stage","👀","olhos"],
+    [".latest, .posts","✨","brilho"],
+    ["#projetos .tile","🚀","foguete"],
+    ["#agora","⚡","raio"],
+    ["#sobre","💻","laptop"],
+    [".socials","👍","joinha"],
+    ["footer#contato, .mail","💬","balao"]
+  ];
+  var apple=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+  function desenha(ch){var c=document.createElement("canvas");c.width=c.height=48;var g=c.getContext("2d");g.font='38px "Apple Color Emoji"';g.textAlign="center";g.textBaseline="middle";g.fillText(ch,24,27);return c.toDataURL("image/png")}
+  var regras=MAPA.slice().reverse().map(function(m){
+    var url=apple?desenha(m[1]):"/img/emoji/"+m[2]+".png";
+    var alvo=m[0].split(",").map(function(x){x=x.trim();return x+", "+x+" *"}).join(", ");
+    return alvo+'{cursor:url("'+url+'") 24 24,pointer!important}';
+  });
+  var st=document.createElement("style");st.textContent=regras.join("\n");document.head.appendChild(st);
+})();
