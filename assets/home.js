@@ -106,7 +106,7 @@
     function run() {
       clearTimeout(timer);
       if (bar) { bar.classList.remove("run"); void bar.offsetWidth; }
-      if (calm || held) return;
+      if (calm || held || clickMode) return; // na /projetos/ o texto fica embaixo: não troca sozinho
       if (bar) bar.classList.add("run");
       timer = setTimeout(function () { next(); run(); }, 6000);
     }
