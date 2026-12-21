@@ -177,8 +177,8 @@
 })();
 
 // cursor de emoji: nas áreas da página o próprio cursor vira um emoji.
-// No Mac e no iPhone/iPad o emoji é desenhado pelo sistema (o da Apple de verdade, sem imagem da Apple no site);
-// nos outros sistemas entram os emojis 3D da Microsoft (Fluent Emoji, licença MIT, em /img/emoji/).
+// Imagens dos emojis da Apple em /img/emoji/ (48 px), iguais em todos os sistemas. Escolha do Carlos em 21/12,
+// sabendo que a Apple não libera esse uso (risco de pedido de remoção).
 (function(){
   if(!matchMedia("(hover: hover) and (pointer: fine)").matches)return;
   var MAPA=[
@@ -192,12 +192,41 @@
     [".socials","👍","joinha"],
     ["footer#contato, .mail","💬","balao"]
   ];
-  var apple=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
-  function desenha(ch){var c=document.createElement("canvas");c.width=c.height=48;var g=c.getContext("2d");g.font='38px "Apple Color Emoji"';g.textAlign="center";g.textBaseline="middle";g.fillText(ch,24,27);return c.toDataURL("image/png")}
   var regras=MAPA.slice().reverse().map(function(m){
-    var url=apple?desenha(m[1]):"/img/emoji/"+m[2]+".png";
+    var url="/img/emoji/"+m[2]+".png";
     var alvo=m[0].split(",").map(function(x){x=x.trim();return x+", "+x+" *"}).join(", ");
     return alvo+'{cursor:url("'+url+'") 24 24,pointer!important}';
   });
   var st=document.createElement("style");st.textContent=regras.join("\n");document.head.appendChild(st);
 })();
+
+// parallax: ao rolar, cada camada anda numa velocidade (o que está "mais perto" anda mais).
+// "topo": conta a rolagem desde o início; "meio": conta a distância até o meio da tela (medida pelo pai, que não se mexe).
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var CAMADAS=[
+    [".hero .eyebrow",-.16,"topo"],[".hero .hl",-.11,"topo"],[".hero .sub",-.07,"topo"],[".hero .ctas",-.04,"topo"],
+    [".stage .devices .ph",-.08,"meio"],
+    [".prod .devices .ph",-.06,"meio"]
+  ];
+  var itens=[];
+  CAMADAS.forEach(function(c){document.querySelectorAll(c[0]).forEach(function(el){el.classList.add("par");itens.push(c.concat([el]))})});
+  if(!itens.length)return;
+  var raf=0;
+  function mover(){
+    raf=0;var vh=innerHeight,y=scrollY;
+    itens.forEach(function(it){
+      var d;
+      if(it[2]==="topo"){if(y>vh*1.5)return;d=y}
+      else{var r=it[3].parentElement.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;d=r.top+r.height/2-vh/2}
+      it[3].style.setProperty("--par",Math.max(-140,Math.min(140,d*it[1])).toFixed(1)+"px");
+    });
+  }
+  addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(mover)},{passive:true});
+  addEventListener("resize",mover);mover();
+})();
+
+// depois que um bloco termina de aparecer, o hover dele não espera o atraso da entrada
+document.querySelectorAll(".reveal").forEach(function(el){
+  el.addEventListener("transitionend",function f(e){if(e.target===el&&e.propertyName==="opacity"&&el.classList.contains("in")){el.classList.add("pronto");el.removeEventListener("transitionend",f)}});
+});

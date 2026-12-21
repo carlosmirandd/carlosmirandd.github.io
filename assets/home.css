@@ -239,3 +239,16 @@ html.intro .rise{animation-play-state:paused}
   .rise,.reveal{opacity:1!important;transform:none!important;filter:none!important}
   .stage .devices,.prod .devices{transform:none!important}.stage .bar{display:none}
 }
+
+/* crescer no hover com movimento suave (nada muda de tamanho num estalo) */
+:root{--cresce:cubic-bezier(.22,1,.36,1)}
+.reveal.pronto{transition-delay:0s;transition:opacity .9s var(--cresce),transform .6s var(--cresce)}
+.btn{transition:transform .5s var(--cresce),filter .2s,background-color .2s}
+#theme{transition:transform .55s var(--cresce)}
+.socials a{transition:color .2s,transform .5s var(--cresce)}
+.tile:hover{transform:translateY(-8px) scale(1.02)}
+.latest:hover{transform:translateY(-6px) scale(1.01)}
+.dock a{transition:transform .3s var(--cresce)}
+/* parallax (home.js põe .par e --par) */
+.par{translate:0 var(--par,0px)}
+@media (prefers-reduced-motion:reduce){.par{translate:none}}
