@@ -59,7 +59,7 @@ SITE = "https://carlosmirandd.github.io"
 AUTHOR = "miranda"
 SUBTITLE = "textos e anotações."
 MARK = "<!-- gerado por journal/build.py -->"
-ASSET_V = "7"  # trocar junto com o ?v= da home quando assets/home.css ou home.js mudarem
+ASSET_V = "8"  # trocar junto com o ?v= da home quando assets/home.css ou home.js mudarem
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 esc = html.escape

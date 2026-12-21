@@ -177,7 +177,7 @@
 })();
 
 // cursor de emoji: nas áreas da página o próprio cursor vira um emoji.
-// Imagens dos emojis da Apple em /img/emoji/ (48 px), iguais em todos os sistemas. Escolha do Carlos em 21/12,
+// Imagens dos emojis da Apple em /img/emoji/ (32 px), iguais em todos os sistemas. Escolha do Carlos em 21/12,
 // sabendo que a Apple não libera esse uso (risco de pedido de remoção).
 (function(){
   if(!matchMedia("(hover: hover) and (pointer: fine)").matches)return;
@@ -195,7 +195,7 @@
   var regras=MAPA.slice().reverse().map(function(m){
     var url="/img/emoji/"+m[2]+".png";
     var alvo=m[0].split(",").map(function(x){x=x.trim();return x+", "+x+" *"}).join(", ");
-    return alvo+'{cursor:url("'+url+'") 24 24,pointer!important}';
+    return alvo+'{cursor:url("'+url+'") 16 16,pointer!important}';
   });
   var st=document.createElement("style");st.textContent=regras.join("\n");document.head.appendChild(st);
 })();
