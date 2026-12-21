@@ -18,7 +18,7 @@
 var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
 
 </script>
-<link rel="stylesheet" href="/assets/home.css?v=3">
+<link rel="stylesheet" href="/assets/home.css?v=4">
 <noscript><style>.rise,.reveal{opacity:1!important;filter:none!important;transform:none!important}#intro{display:none!important}</style></noscript>
 </head>
 <body>
@@ -46,7 +46,7 @@ var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElemen
   <div class="stage-in" style="--tint:#0ea5e9">
     <div class="who"><img src="/img/logos/easybeach.webp" alt="" width="44" height="44"><b>EasyBeach</b></div>
     <p class="tagl">As praias de Niterói em tempo real.</p>
-    <a class="lnk go" href="/projetos/#easybeach">ver detalhes ↓</a>
+    <div class="pdet" aria-live="polite"></div>
     <div class="devices">
       <img class="mac" src="/img/dev/easybeach-mac.webp" alt="EasyBeach no MacBook Pro" width="1912" height="1293">
       <img class="ph" src="/img/dev/easybeach-phone.webp" alt="EasyBeach no iPhone 18 Pro" width="704" height="1413">
@@ -57,63 +57,11 @@ var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElemen
 </div>
 
 <main>
-  <div class="prods wrap">
-    <article class="prod" id="easybeach" style="--tint:#0ea5e9">
-      <div class="pinfo reveal">
-        <img class="icon" src="/img/logos/easybeach.webp" alt="Logo do EasyBeach" width="84" height="84" loading="lazy">
-        <h2>EasyBeach</h2>
-        <p class="tag">As praias de Niterói em tempo real.</p>
-        <p class="desc">Mar, marés, tempo, lotação e alertas de cada praia. iOS e Android. Feito com Isac, Tiago, Diogo e Vitor Hugo.</p>
-        <div class="acts"><a class="btn pri sm" href="https://easybeach.app" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://instagram.com/easybeach.app" rel="noopener">instagram</a><a class="lnk" href="https://tiktok.com/@easybeach.app" rel="noopener">tiktok</a><a class="lnk" href="https://x.com/easybeachapp" rel="noopener">x</a></div>
-        <ul class="tags"><li>iOS</li><li>Android</li><li>React</li><li>Supabase</li></ul>
-      </div>
-      <div class="devices"><img class="mac" src="/img/dev/easybeach-mac.webp" alt="EasyBeach no MacBook Pro" width="1912" height="1293" loading="lazy"><img class="ph" src="/img/dev/easybeach-phone.webp" alt="EasyBeach no iPhone 18 Pro" width="704" height="1413" loading="lazy"></div>
-    </article>
-    <article class="prod" id="acervif" style="--tint:#10b981">
-      <div class="pinfo reveal">
-        <img class="icon" src="/img/logos/acervif.webp" alt="Logo do AcervIF" width="84" height="84" loading="lazy">
-        <h2>AcervIF</h2>
-        <p class="tag">O acervo da engenharia do IFRJ Niterói.</p>
-        <p class="desc">Acervo de provas, horários, calendário e avisos para os cursos de engenharia do IFRJ Niterói.</p>
-        <div class="acts"><a class="btn pri sm" href="https://acervif.site" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://github.com/carlosmirandd/acervif" rel="noopener">github</a></div>
-        <ul class="tags"><li>PWA</li><li>Firebase</li><li>Vercel</li></ul>
-      </div>
-      <div class="devices"><img class="mac" src="/img/dev/acervif-mac.webp" alt="AcervIF no MacBook Pro" width="1912" height="1293" loading="lazy"><img class="ph duo" src="/img/dev/acervif-phone.webp" alt="AcervIF no iPhone Duo" width="788" height="1098" loading="lazy"></div>
-    </article>
-    <article class="prod" id="inovaligas" style="--tint:#f97316">
-      <div class="pinfo reveal">
-        <img class="icon" src="/img/logos/inovaligas.webp" alt="Logo do Inova Ligas" width="84" height="84" loading="lazy">
-        <h2>Inova Ligas</h2>
-        <p class="tag">Equipes, projetos e competições num lugar só.</p>
-        <p class="desc">Plataforma de gestão de equipes e competições de inovação, feita com o @inovanit.ifrj.</p>
-        <div class="acts"><a class="btn pri sm" href="https://inovaleagues.app" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://instagram.com/inovanit.ifrj" rel="noopener">instagram</a></div>
-        <ul class="tags"><li>React</li><li>Supabase</li></ul>
-      </div>
-      <div class="devices"><img class="mac" src="/img/dev/inovaligas-mac.webp" alt="Inova Ligas no MacBook Pro" width="1912" height="1293" loading="lazy"><img class="ph" src="/img/dev/inovaligas-phone.webp" alt="Inova Ligas no iPhone 18 Pro" width="704" height="1413" loading="lazy"></div>
-    </article>
-    <article class="prod" id="alertabr" style="--tint:#f5a524">
-      <div class="pinfo reveal">
-        <img class="icon" src="/img/logos/alertabr.webp" alt="Logo do AlertaBR" width="84" height="84" loading="lazy">
-        <h2>AlertaBR</h2>
-        <p class="tag">Os avisos do tempo, município por município.</p>
-        <p class="desc">Mapa ao vivo dos avisos do INMET e dos focos de calor do INPE nos 5.570 municípios, com notícias locais e cartões para compartilhar.</p>
-        <div class="acts"><a class="btn pri sm" href="https://alertabr.pages.dev" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://github.com/carlosmirandd/alertabr" rel="noopener">github</a></div>
-        <ul class="tags"><li>PWA</li><li>MapLibre</li><li>Cloudflare</li></ul>
-      </div>
-      <div class="devices"><img class="mac" src="/img/dev/alertabr-mac.webp" alt="AlertaBR no MacBook Pro" width="1912" height="1293" loading="lazy"><img class="ph duo" src="/img/dev/alertabr-phone.webp" alt="AlertaBR no iPhone Duo" width="788" height="1098" loading="lazy"></div>
-    </article>
-    <article class="prod" id="ifcar" style="--tint:#2f9e41">
-      <div class="pinfo reveal">
-        <img class="icon" src="/img/logos/ifcar.svg" alt="Logo do IFCar" width="84" height="84" loading="lazy">
-        <h2>IFCar</h2>
-        <p class="tag">Vai para o IFRJ? Vá junto.</p>
-        <p class="desc">Caronas solidárias e corridas compartilhadas para a comunidade do IFRJ. Projeto integrador de Engenharia de Software, feito com Rubens, Giovani, Ghabriel e Gustavo.</p>
-        <div class="acts"><a class="btn pri sm" href="https://ifcar.pages.dev" rel="noopener">abrir o app ↗</a></div>
-        <ul class="tags"><li>PWA</li><li>React</li><li>Supabase</li><li>MapLibre</li></ul>
-      </div>
-      <div class="devices solo"><img class="ph" src="/img/dev/ifcar-phone.webp" alt="IFCar no iPhone 18 Pro" width="704" height="1413" loading="lazy"></div>
-    </article>
-  </div>
+<template data-proj="easybeach"><p class="desc">Mar, marés, tempo, lotação e alertas de cada praia. iOS e Android. Feito com Isac, Tiago, Diogo e Vitor Hugo.</p><div class="acts"><a class="btn pri sm" href="https://easybeach.app" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://instagram.com/easybeach.app" rel="noopener">instagram</a><a class="lnk" href="https://tiktok.com/@easybeach.app" rel="noopener">tiktok</a><a class="lnk" href="https://x.com/easybeachapp" rel="noopener">x</a></div><ul class="tags"><li>iOS</li><li>Android</li><li>React</li><li>Supabase</li></ul></template>
+<template data-proj="acervif"><p class="desc">Acervo de provas, horários, calendário e avisos para os cursos de engenharia do IFRJ Niterói.</p><div class="acts"><a class="btn pri sm" href="https://acervif.site" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://github.com/carlosmirandd/acervif" rel="noopener">github</a></div><ul class="tags"><li>PWA</li><li>Firebase</li><li>Vercel</li></ul></template>
+<template data-proj="inovaligas"><p class="desc">Plataforma de gestão de equipes e competições de inovação, feita com o @inovanit.ifrj.</p><div class="acts"><a class="btn pri sm" href="https://inovaleagues.app" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://instagram.com/inovanit.ifrj" rel="noopener">instagram</a></div><ul class="tags"><li>React</li><li>Supabase</li></ul></template>
+<template data-proj="alertabr"><p class="desc">Mapa ao vivo dos avisos do INMET e dos focos de calor do INPE nos 5.570 municípios, com notícias locais e cartões para compartilhar.</p><div class="acts"><a class="btn pri sm" href="https://alertabr.pages.dev" rel="noopener">abrir o site ↗</a><a class="lnk" href="https://github.com/carlosmirandd/alertabr" rel="noopener">github</a></div><ul class="tags"><li>PWA</li><li>MapLibre</li><li>Cloudflare</li></ul></template>
+<template data-proj="ifcar"><p class="desc">Caronas solidárias e corridas compartilhadas para a comunidade do IFRJ. Projeto integrador de Engenharia de Software, feito com Rubens, Giovani, Ghabriel e Gustavo.</p><div class="acts"><a class="btn pri sm" href="https://ifcar.pages.dev" rel="noopener">abrir o app ↗</a></div><ul class="tags"><li>PWA</li><li>React</li><li>Supabase</li><li>MapLibre</li></ul></template>
 </main>
 
 <!-- site:foot -->
@@ -133,6 +81,6 @@ var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElemen
 </footer>
 <!-- /site:foot -->
 
-<script src="/assets/home.js?v=3"></script>
+<script src="/assets/home.js?v=4"></script>
 </body>
 </html>

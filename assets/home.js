@@ -71,8 +71,8 @@
   $$("[data-stage]").forEach(function (stage) {
     var box = $(".stage-in", stage), devs = $(".devices", stage), bar = $(".bar", stage);
     var mac = $(".mac", devs), ph = $(".ph", devs);
-    var logo = $(".who img", stage), nm = $(".who b", stage), tag = $(".tagl", stage), go = $(".go", stage);
-    var links = $$(".dock a", stage), cur = stage.dataset.start || "easybeach", timer = 0, held = false;
+    var det = $(".pdet", stage), logo = $(".who img", stage), nm = $(".who b", stage), tag = $(".tagl", stage), go = $(".go", stage);
+    var links = $$(".dock a", stage), cur = (P[location.hash.slice(1)] && location.hash.slice(1)) || stage.dataset.start || "easybeach", timer = 0, held = false;
     var clickMode = stage.dataset.stage === "click";
 
     ORDER.forEach(function (k) { // adianta as imagens
@@ -84,7 +84,10 @@
       var p = P[k];
       box.style.setProperty("--tint", p.tint);
       logo.src = "/img/logos/" + p.logo; nm.textContent = p.name; tag.textContent = p.tag;
-      go.href = clickMode ? "#" + k : "/projetos/#" + k;
+      if (go) go.href = "/projetos/#" + k;
+      var t = det && doc.querySelector('template[data-proj="' + k + '"]');
+      if (t) det.innerHTML = t.innerHTML;
+      if (clickMode && history.replaceState) history.replaceState(null, "", "#" + k);
       devs.classList.toggle("solo", !p.mac);
       mac.hidden = !p.mac;
       if (p.mac) { mac.src = "/img/dev/" + k + "-mac.webp"; mac.alt = p.name + " no MacBook Pro"; }
@@ -142,6 +145,7 @@
     });
     var io = new IntersectionObserver(function (es) { seen = es[0].isIntersecting; held = !seen; run(); }, { threshold: 0.25 });
     io.observe(stage);
+    addEventListener("hashchange", function () { var k = location.hash.slice(1); if (P[k]) { show(k); run(); } });
     paint(cur);
   });
 

@@ -108,9 +108,12 @@ html.intro #intro{display:flex;position:fixed;inset:0;z-index:100;flex-direction
 .stage .who b{font-size:24px;font-weight:700;letter-spacing:-.03em}
 .stage .tagl{margin:10px auto 0;max-width:560px;text-align:center;font-size:clamp(22px,3vw,32px);line-height:1.15;font-weight:700;letter-spacing:-.035em}
 .stage .go{display:block;margin-top:12px;text-align:center}
+.pdet{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pdet .desc{max-width:600px;margin:12px auto 0;color:var(--mute);font-size:16px;line-height:1.5}
+.pdet .acts{margin-top:18px}.pdet .tags{margin-top:14px}
 .stage .devices{max-width:880px;margin-top:34px;padding-bottom:64px;transform:perspective(1600px) rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg));transition:transform .25s ease-out}
-.stage .swapping .who,.stage .swapping .tagl,.stage .swapping .go{opacity:0;transform:translateY(8px)}
-.stage .who,.stage .tagl,.stage .go{transition:opacity .28s,transform .28s}
+.stage .swapping .who,.stage .swapping .tagl,.stage .swapping .go,.stage .swapping .pdet{opacity:0;transform:translateY(8px)}
+.stage .who,.stage .tagl,.stage .go,.stage .pdet{transition:opacity .28s,transform .28s}
 .stage .devices img{transition:opacity .3s,transform .5s cubic-bezier(.2,1.2,.4,1)}
 .stage .swapping .devices .mac{opacity:0;transform:translateY(24px) scale(.97)}
 .stage .swapping .devices .ph{opacity:0;transform:translateY(50px) rotate(4deg)}
