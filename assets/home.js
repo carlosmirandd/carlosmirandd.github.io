@@ -64,7 +64,7 @@
     easybeach: { name: "EasyBeach", tag: "As praias de Niterói em tempo real.", tint: "#0ea5e9", logo: "easybeach.webp", mac: true, duo: false },
     acervif: { name: "AcervIF", tag: "O acervo da engenharia do IFRJ Niterói.", tint: "#10b981", logo: "acervif.webp", mac: true, duo: true },
     inovaligas: { name: "Inova Ligas", tag: "Equipes, projetos e competições num lugar só.", tint: "#f97316", logo: "inovaligas.webp", mac: true, duo: false },
-    alertabr: { name: "AlertaBR", tag: "Os avisos do tempo, município por município.", tint: "#f5a524", logo: "alertabr.webp", mac: true, duo: true },
+    alertabr: { name: "AlertaBR", tag: "Os riscos do dia, cidade por cidade.", tint: "#f5a524", logo: "alertabr.webp", mac: true, duo: true },
     ifcar: { name: "IFCar", tag: "Vai para o IFRJ? Vá junto.", tint: "#2f9e41", logo: "ifcar.svg", mac: false, duo: false }
   };
   var ORDER = ["easybeach", "acervif", "inovaligas", "alertabr", "ifcar"];

@@ -33,7 +33,7 @@
 var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
 try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")}catch(e){}
 </script>
-<link rel="stylesheet" href="/assets/home.css?v=8">
+<link rel="stylesheet" href="/assets/home.css?v=9">
 <noscript><style>.rise,.reveal{opacity:1!important;filter:none!important;transform:none!important}#intro{display:none!important}</style></noscript>
 </head>
 <body>
@@ -119,7 +119,7 @@ try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: r
       </a>
       <a class="tile t-wide reveal" href="/projetos/#alertabr" style="--tint:#f5a524;--i:1">
         <span class="ti"><img src="/img/logos/alertabr.webp" alt="" width="44" height="44" loading="lazy"><b>AlertaBR</b></span>
-        <p>Avisos do INMET e focos de calor do INPE nos 5.570 municípios.</p>
+        <p>Avisos do tempo, enchentes, fogo e tremores nos 5.570 municípios.</p>
         <span class="go">ver projeto →</span>
         <span class="art"><img class="mac" src="/img/dev/alertabr-mac.webp" alt="AlertaBR no MacBook Pro" width="1912" height="1293" loading="lazy"></span>
       </a>
@@ -192,6 +192,6 @@ try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: r
 </footer>
 <!-- /site:foot -->
 
-<script src="/assets/home.js?v=8"></script>
+<script src="/assets/home.js?v=9"></script>
 </body>
 </html>
